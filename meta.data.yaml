@@ -1,0 +1,44 @@
+# Skill 元数据（Metadata）
+name: prd-copilot
+display_name: PRD伙伴式协作助手
+version: 1.0.0
+author: 产品团队
+description: |
+  通过"一问一答一确认"的伙伴式协作，与用户共同构建高质量PRD。
+  适用于信息化产品、AI应用或融合型产品需求。严格遵循三步确认法。
+tags:
+  - prd
+  - 需求管理
+  - 产品设计
+  - AI协作
+  - 确认驱动
+
+# 触发条件
+triggers:
+  - type: keyword
+    keywords: ["写PRD", "撰写需求文档", "梳理需求", "规划功能方案", "产品需求文档"]
+  - type: scenario
+    scenarios:
+      - 新项目/新功能启动研发
+      - 将模糊创意转化为技术规范
+      - AI相关功能需求梳理
+      - 统一项目范围基准
+
+# 输入参数（用户可提供，非必须）
+input_schema:
+  type: object
+  properties:
+    initial_brief:
+      type: string
+      description: 用户初始需求描述（可选，若提供则Skill进入确认模式而非从零提问）
+    template_path:
+      type: string
+      description: PRD模板文件路径，默认使用内置标准模板
+      default: "references/prd-template.md"
+  required: []
+
+# 示例对话启动语句
+example_starters:
+  - "帮我写一份智能客服工单系统的PRD"
+  - "我们想做一个AI学习助手，你能帮我梳理需求吗？"
+  - "请按三步确认法，为数据分析平台撰写PRD"
